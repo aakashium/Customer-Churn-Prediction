@@ -22,7 +22,7 @@ class RetailDataLoader:
         df = df[~df["Invoice"].astype(str).str.startswith("C")]
 
         # Total Value
-        df["TotalValue"] = df["Quatity"] * df["Price"]
+        df["TotalValue"] = df["Quantity"] * df["Price"]
         df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
 
         return df
