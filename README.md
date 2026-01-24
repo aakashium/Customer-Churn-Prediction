@@ -1,4 +1,3 @@
-# Customer-Churn-Prediction
 # Customer Churn Prediction & Intervention Engine
 
 ![Python](https://img.shields.io/badge/Python-3.9-blue)
@@ -82,11 +81,13 @@ churn_project/
 │   ├── predict.py       # FastAPI Inference Logic
 │   └── dashboard.py     # Streamlit App
 └── notebooks/           # Jupyter Notebooks for experimentation
+```
+
 How to Run
 Option 1: Docker (Recommended)
 Run the entire application (Dashboard + Model) in an isolated container.
 
-Bash
+```Bash
 # 1. Build the image
 docker build -t churn-engine:v1 .
 
@@ -107,13 +108,18 @@ streamlit run src/dashboard.py
 
 # Run the API
 uvicorn src.predict:app --reload
-
-Future Improvements
+```
+🔮 Future Improvements
 Deep Learning: Implement LSTM/GRU on the raw sequence of purchases (instead of aggregated RFM features) to capture complex temporal patterns.
 
 A/B Testing: Integrate with a tool like Statsig to measure the actual lift of the intervention campaigns in production.
 
 Drift Monitoring: Use EvidentlyAI to detect when customer purchasing behavior shifts (e.g., Holiday Season vs. Regular Season).
 
-Author: Aakash Mohan
+Author: Aakash Mohan    
 
+![alt text](<Screenshot (27).png>)
+
+![alt text](<Screenshot (25).png>)
+
+![alt text](<Screenshot (26).png>)
