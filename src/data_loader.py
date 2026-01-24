@@ -56,8 +56,14 @@ class RetailDataLoader:
         # Cohort Month
         features['cohort_month'] =train_events.groupby('Customer ID')['InvoiceDate'].min().dt.month
 
+        # Log Transform
+        features['Monetary_Log'] = np.log1p(features['Monetary'])
+        features['Frequency_Log'] = np.log1p(features['Frequency'])
+        
         # Target Variable (Churn)
         active_in_holdout = test_events["Customer ID"].unique()
         features['churn'] = ~features.index.isin(active_in_holdout)
         features['churn'] = features['churn'].astype(int)
+
+        return features
 

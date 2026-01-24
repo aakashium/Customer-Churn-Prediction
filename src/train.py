@@ -12,7 +12,7 @@ def train_model():
     features = loader.feature_engineering(raw_df)
 
     # 2. Prepare Data
-    X = features.drop('churn', axis=1)
+    X = features.drop(['churn', 'Monetary', 'Frequency'], axis=1)
     y = features['churn']
     
     # Stratified Split
@@ -47,6 +47,10 @@ def train_model():
         mlflow.xgboost.log_model(model, "churn_model")
         
         print("Model saved to MLflow.")
+
+        # Save Model
+        model.save_model("models/churn_xgb.json")
+        print("Model saved to models/churn_xgb.json")
 
 if __name__ == "__main__":
     train_model()
