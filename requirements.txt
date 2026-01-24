@@ -3,9 +3,11 @@ pandas
 openpyxl
 matplotlib
 seaborn
+plotly
 scikit-learn
 xgboost
 mlflow
 uvicorn
 pydantic
 fastapi
+streamlit

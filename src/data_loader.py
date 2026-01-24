@@ -70,10 +70,10 @@ class RetailDataLoader:
     def prepare_inference_data(self, df):
         """Prepares data for prediction (Uses all data,no split)."""
         # Snapshot is change to last date
-        snapeshot_date = df["InvoiceDate"].max() + dt.timedelta(days=1)
+        snapshot_date = df["InvoiceDate"].max() + dt.timedelta(days=1)
 
         # RFM Features
-        features = df.groupby("CustomerID").agg({
+        features = df.groupby("Customer ID").agg({
             'InvoiceDate': lambda x: (snapshot_date - x.max()).days,
             'Invoice': 'nunique',
             'TotalValue': 'sum',
