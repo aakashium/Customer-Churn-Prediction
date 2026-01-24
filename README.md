@@ -65,7 +65,7 @@ Targeting *every* customer with a discount is wasteful. This analysis found the 
 
 ## 📂 Project Structure
 
-```bash
+```
 churn_project/
 ├── .dockerignore        # Optimization for Docker build
 ├── Dockerfile           # Blueprint for the container
@@ -82,11 +82,13 @@ churn_project/
 │   ├── predict.py       # FastAPI Inference Logic
 │   └── dashboard.py     # Streamlit App
 └── notebooks/           # Jupyter Notebooks for experimentation
+```
+
 How to Run
 Option 1: Docker (Recommended)
 Run the entire application (Dashboard + Model) in an isolated container.
 
-Bash
+```Bash 
 # 1. Build the image
 docker build -t churn-engine:v1 .
 
@@ -107,6 +109,7 @@ streamlit run src/dashboard.py
 
 # Run the API
 uvicorn src.predict:app --reload
+```
 
 Future Improvements
 Deep Learning: Implement LSTM/GRU on the raw sequence of purchases (instead of aggregated RFM features) to capture complex temporal patterns.
