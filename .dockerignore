@@ -1,0 +1,12 @@
+# Ignore local environment
+venv/
+.env
+__pycache__/
+*.pyc
+
+# Ignore git history
+.git/
+.gitignore
+
+# Ignore heavy raw data 
+data/raw/
