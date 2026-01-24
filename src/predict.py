@@ -4,30 +4,27 @@ import xgboost as xgb
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-# 1. Initialize App
+# Initialize App
 app = FastAPI(title="Churn Intervention Engine")
 
-# 2. Load Model (Global State)
-# We load it once when the server starts, not for every request.
+# Load Model 
 model = xgb.XGBClassifier()
 model.load_model("models/churn_xgb.json")
 
-# 3. Define Input Data Schema (Pydantic)
-# This validates the data coming from the user.
+# Define Input Data Schema 
 class CustomerData(BaseModel):
     customer_id: int
-    recency: int       # Days since last purchase
-    frequency: int     # Total unique invoices
-    monetary: float    # Total spend
-    variety: int       # Unique items bought
-    cohort_month: int  # Month they joined (1-12)
+    recency: int       
+    frequency: int     
+    monetary: float    
+    variety: int       
+    cohort_month: int  
 
-# 4. Define Logic
+# Define Logic
 @app.post("/predict")
 def predict_churn(data: CustomerData):
     try:
-        # A. Feature Engineering (Replicate data_loader logic)
-        # We must transform inputs exactly how the model learned them.
+        # Feature Engineering 
         payload = {
             'Recency': data.recency,
             'Variety': data.variety,
@@ -37,15 +34,13 @@ def predict_churn(data: CustomerData):
             'Frequency_Log': np.log1p(data.frequency)
         }
         
-        # Convert to DataFrame (XGBoost expects a specific column order)
-        # Ensure this order matches X_train.columns from train.py EXACTLY
+        # Convert to DataFrame 
         df_input = pd.DataFrame([payload])
         
-        # B. Predict
-        # Returns probability of Class 1 (Churn)
+        # Predict
         prob_churn = float(model.predict_proba(df_input)[:, 1][0])
         
-        # C. Intervention Logic (The "Engine" part)
+        # Intervention Logic 
         # Threshold: Using 0.30 based on your Profit Curve analysis
         threshold = 0.30
         is_risky = prob_churn > threshold
@@ -57,7 +52,7 @@ def predict_churn(data: CustomerData):
             else:
                 intervention = "Standard Risk: Send Automated Discount Email"
 
-        # D. Return Response
+        # Return 
         return {
             "customer_id": data.customer_id,
             "churn_probability": round(prob_churn, 4),

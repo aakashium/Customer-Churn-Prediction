@@ -59,7 +59,7 @@ class RetailDataLoader:
         # Log Transform
         features['Monetary_Log'] = np.log1p(features['Monetary'])
         features['Frequency_Log'] = np.log1p(features['Frequency'])
-        
+
         # Target Variable (Churn)
         active_in_holdout = test_events["Customer ID"].unique()
         features['churn'] = ~features.index.isin(active_in_holdout)
@@ -67,3 +67,29 @@ class RetailDataLoader:
 
         return features
 
+    def prepare_inference_data(self, df):
+        """Prepares data for prediction (Uses all data,no split)."""
+        # Snapshot is change to last date
+        snapeshot_date = df["InvoiceDate"].max() + dt.timedelta(days=1)
+
+        # RFM Features
+        features = df.groupby("CustomerID").agg({
+            'InvoiceDate': lambda x: (snapshot_date - x.max()).days,
+            'Invoice': 'nunique',
+            'TotalValue': 'sum',
+            'StockCode': 'nunique'
+        }).rename(columns={
+            'InvoiceDate': 'Recency',
+            'Invoice': 'Frequency',
+            'TotalValue': 'Monetary',
+            'StockCode': 'Variety'
+        })
+
+        # Seasonality
+        features['cohort_month'] = df.groupby('Customer ID')['InvoiceDate'].min().dt.month
+
+        # 3. Log Transform (Must match Training Logic!)
+        features['Monetary_Log'] = np.log1p(features['Monetary'])
+        features['Frequency_Log'] = np.log1p(features['Frequency'])
+        
+        return features
