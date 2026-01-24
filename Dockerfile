@@ -14,7 +14,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 5. Copy the Source Code, Models, and Data
 COPY src/ ./src/
 COPY models/ ./models/
-COPY data/ ./data/
 
 # 6. Expose Streamlit Port
 EXPOSE 8501
