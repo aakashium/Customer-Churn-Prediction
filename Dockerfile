@@ -20,5 +20,4 @@ COPY data/ ./data/
 EXPOSE 8501
 
 # 7. Define the Command to Run the App
-# --server.address=0.0.0.0 is crucial for Docker networking
 CMD ["streamlit", "run", "src/dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
