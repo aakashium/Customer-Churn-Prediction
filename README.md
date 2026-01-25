@@ -6,12 +6,12 @@
 ![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red)
 
 ## Executive Summary
-This project is an end-to-end Machine Learning solution designed to predict customer attrition (churn) in a non-contractual retail setting. Unlike standard SaaS churn (where users click "cancel"), this system predicts **"Latent Attrition"**—identifying customers who have silently stopped purchasing.
+This project is a Machine Learning solution designed to predict customer churn in a non-contractual retail setting. Unlike standard SaaS churn (where users click "cancel"), this system predicts **"Latent Attrition"**—identifying customers who have silently stopped purchasing.
 
 **Business Impact:**
 * **Performance:** Achieved **0.71 AUC** using a Time-Series Split validation strategy.
 * **Profitability:** Identify the **"Profit Optimization Zone"** (Top 30% risk segment), ensuring retention campaigns generate positive ROI.
-* **Engineering:** Fully modularized codebase with MLflow tracking, FastAPI inference engine, and a Dockerized Streamlit dashboard for stakeholders.
+* **Engineering:** Fully modularized codebase with MLflow tracking, FastAPI inference engine and a Dockerized Streamlit dashboard for stakeholders.
 
 ---
 
@@ -87,16 +87,16 @@ How to Run
 Option 1: Docker (Recommended)
 Run the entire application (Dashboard + Model) in an isolated container.
 
-Bash
+```bash
 # 1. Build the image
 docker build -t churn-engine:v1 .
 
 # 2. Run the container
 docker run -p 8501:8501 churn-engine:v1
 Access the Dashboard at: http://localhost:8501
-
+```
 Option 2: Local Environment
-Bash
+```bash
 # 1. Install dependencies
 pip install -r requirements.txt
 
@@ -108,9 +108,8 @@ streamlit run src/dashboard.py
 
 # Run the API
 uvicorn src.predict:app --reload
-
+```
 Future Improvements
-Deep Learning: Implement LSTM/GRU on the raw sequence of purchases (instead of aggregated RFM features) to capture complex temporal patterns.
 
 A/B Testing: Integrate with a tool like Statsig to measure the actual lift of the intervention campaigns in production.
 
@@ -118,8 +117,8 @@ Drift Monitoring: Use EvidentlyAI to detect when customer purchasing behavior sh
 
 Author: Aakash Mohan    
 
+![alt text](<Screenshot (26).png>)
+
 ![alt text](<Screenshot (27).png>)
 
 ![alt text](<Screenshot (25).png>)
-
-![alt text](<Screenshot (26).png>)
