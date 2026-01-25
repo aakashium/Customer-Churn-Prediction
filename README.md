@@ -36,12 +36,14 @@ The system follows a standard MLOps lifecycle:
 
 ### 1. Model Performance (ROC Curve)
 The model successfully discriminates between high-risk and loyal customers.
+
 ![alt text](image.png)
 
 ### 2. Business Value (The Profit Curve)
 Targeting *every* customer with a discount is wasteful. This analysis found the optimal threshold:
 * **Strategy:** Target only the top **30%** of high-risk users.
 * **Outcome:** Maximizes retention profit while minimizing "Cannibalization" (giving discounts to users who wouldn't have churned).
+
 ![alt text](image-1.png)
 
 ### 3. Drivers of Churn (SHAP)
@@ -84,7 +86,9 @@ churn_project/
 ```
 
 How to Run
+
 Option 1: Docker (Recommended)
+
 Run the entire application (Dashboard + Model) in an isolated container.
 
 ```bash
